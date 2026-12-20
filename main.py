@@ -16,6 +16,11 @@ LINE = (
 
 
 def main() -> None:
+    # Robustness: guarantee the entry is a single, non-empty line that
+    # fits the 160-character limit before it is ever written out.
+    assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
+    assert LINE.strip(), "entry must not be blank"
+    assert 1 <= len(LINE) <= 160, f"entry length {len(LINE)} out of 1-160"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
